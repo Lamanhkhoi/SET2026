@@ -4,7 +4,7 @@ Bài tập khoá SET 2026 (Software Engineer Training). Chủ đề sản phẩm
 
 | Thư mục | Nội dung | Trạng thái |
 |---|---|---|
-| `products-api/` | Products API bằng **Node thuần** (5 tầng) + MongoDB. Bài nộp riêng, không phụ thuộc thư mục khác | Xong code, thiếu README + ghi-chep |
+| `products-api/` | Products API bằng **Node thuần** (5 tầng) + MongoDB. Bài nộp riêng, không phụ thuộc thư mục khác | Xong code + README + ghi-chep (thiếu ảnh chụp, Khôi tự chụp) |
 | `server/` | Cùng API chuyển sang **Express 5**. `repositories/` và `data-sources/` giống hệt `products-api` | Xong, 52/52 test |
 | `database/` | Seed data, schema, index, hướng dẫn Compass cho MongoDB | Xong |
 | `client/` | Giao diện React (FE) | Chưa làm |
