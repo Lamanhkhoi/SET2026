@@ -1,3 +1,4 @@
+const fs = require('fs');
 const productRepository = require('../repositories/product-repository');
 
 function bodyError(body) {
@@ -100,6 +101,26 @@ async function changeStock(req, res) {
   res.json(product);
 }
 
+// Multer đã lưu file xong mới tới đây, nên product không có / ghi DB lỗi thì phải tự xoá file vừa lưu.
+async function uploadImage(req, res) {
+  if (!req.file) {
+    res.status(400).json({ message: 'Cần gửi file ảnh ở field image' });
+    return;
+  }
+  try {
+    const product = await productRepository.setImage(req.params.id, `/uploads/${req.file.filename}`);
+    if (!product) {
+      await fs.promises.unlink(req.file.path);
+      res.status(404).json({ message: 'Không có product này' });
+      return;
+    }
+    res.json(product);
+  } catch (err) {
+    await fs.promises.unlink(req.file.path).catch(() => {});
+    throw err; // Express 5 chuyển lỗi async tới error middleware
+  }
+}
+
 async function remove(req, res) {
   const removed = await productRepository.remove(req.params.id);
   if (!removed) {
@@ -109,4 +130,4 @@ async function remove(req, res) {
   res.status(204).end();
 }
 
-module.exports = { list, count, getById, create, update, changeStock, remove };
+module.exports = { list, count, getById, create, update, changeStock, uploadImage, remove };
