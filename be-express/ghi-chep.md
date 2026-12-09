@@ -19,6 +19,17 @@ Cột "Em đoán" viết TRƯỚC khi tra doc hay hỏi ai.
 
 Kết quả sau khi sửa: `node kiem-tra.js` -> **PASS 18, FAIL 0**; `node so-sanh.js` -> **Giống 16, khác 0**. Mỗi bug 1 commit (`b9791e6`, `706152e`, `6b46dcb`, `c81d3cb`, `7e202a8`).
 
+## Bài 2 - Kết quả (code đã làm, câu trả lời Khôi tự viết bên dưới)
+
+`node kiem-tra-btvn.js` -> **PASS 9, FAIL 0**; `node kiem-tra.js` vẫn **PASS 18, FAIL 0**; `node so-sanh.js` vẫn **Giống 16, khác 0**.
+Mỗi phần 1 commit: Morgan, Multer, express.static, CORS (xem `git log`).
+
+Điều quan sát thật khi làm (đáng ghi vào câu trả lời):
+- CORS: `origin: 'http://localhost:5173'` (chuỗi) làm bước 8 **FAIL**: `cors` gắn `Access-Control-Allow-Origin: http://localhost:5173` cho mọi request, kể cả từ `:4000`. Đổi sang mảng `['http://localhost:5173']` thì origin lạ không nhận header -> PASS.
+- Multer: `requireToken` đặt **trước** `upload`, nên thiếu token thì 401 mà chưa ghi file nào. File chỉ được lưu sau khi qua token.
+- Multer lưu file xong controller mới biết product có không -> `uploadImage` phải `fs.promises.unlink(req.file.path)` khi 404 (bước 6).
+- Tên file lưu phải có đuôi (`.png`), nếu không `express.static` trả `application/octet-stream`.
+
 ## Bài 2 - Câu trả lời
 
 ### Morgan
